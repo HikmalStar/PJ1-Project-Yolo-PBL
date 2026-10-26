@@ -1,0 +1,4 @@
+eksperimen,,model,,imgsz,epochs,batch,mAP50_val,,mAP50-95_val,,precision_val,,recall_val,,best_model,,,,,
+E1_pretrained,,yolov8n.pt,,416,30,4,0.9057,,0.5461,,0.8819,,0.7951,,runs/detect/hasil_praktik/E1_pretrained/weights/best.pt,,,,,
+E2_scratch,,yolov8n.yaml,,416,30,4,0.3838,,0.1689,,0.4236,,0.4672,,runs/detect/hasil_praktik/E2_scratch/weights/best.pt,,,,,
+E3_tuning,,yolov8n.pt,,640,30,4,0.9242,,0.5281,,0.8601,,0.8569,,runs/detect/hasil_praktik/E3_tuning/weights/best.pt,,,,,
