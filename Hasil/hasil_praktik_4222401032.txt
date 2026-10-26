@@ -1,0 +1,101 @@
+PRAKTIK TRAINING DAN EVALUASI YOLO - DETEKSI FIRE
+==================================================
+
+Identitas
+---------
+NIM  : 4222401032
+Nama : Mohamad Abdul Hikmal
+
+Dataset
+-------
+Kelas              : fire
+Train              : 348 gambar
+Validation         : 87 gambar
+Test               : 63 gambar
+Total              : 498 gambar
+Total bounding box : 703
+Pemeriksaan label  : 0 masalah
+
+Konfigurasi bersama
+-------------------
+Model              : YOLOv8n
+Epoch              : 30
+Batch              : 4
+Device             : NVIDIA GeForce RTX 4050 Laptop GPU
+Image size E1/E2   : 416
+Image size E3      : 640
+Workers            : 0
+
+Catatan eksperimen
+------------------
+E1 pretrained:
+  Model awal : yolov8n.pt
+  Tujuan     : baseline dengan transfer learning dari bobot pretrained
+  Best model : runs\detect\hasil_praktik\E1_pretrained\weights\best.pt
+
+E2 scratch:
+  Model awal : yolov8n.yaml
+  Tujuan     : pembanding tanpa bobot pretrained, mulai dari bobot acak
+  Best model : runs\detect\hasil_praktik\E2_scratch\weights\best.pt
+
+E3 tuning:
+  Model awal : yolov8n.pt
+  Perubahan  : imgsz 416 -> 640
+  Tujuan     : menguji pengaruh satu perubahan ukuran input
+  Best model : runs\detect\hasil_praktik\E3_tuning\weights\best.pt
+
+Perbandingan validation
+-----------------------
+Metrik di bawah berasal dari validasi ulang yang sama melalui
+07_bandingkan_validasi.py. Model dipilih menggunakan mAP50-95 validation.
+
+Eksperimen       mAP50    mAP50-95  Precision  Recall
+E1 pretrained    0.9057   0.5461    0.8819     0.7951
+E2 scratch       0.3838   0.1689    0.4236     0.4672
+E3 tuning        0.9242   0.5281    0.8601     0.8569
+
+Model terpilih
+--------------
+E1_pretrained, karena mAP50-95 validation tertinggi: 0.5461.
+
+E3 memiliki mAP50 dan recall lebih tinggi, tetapi mAP50-95 E3 sedikit
+lebih rendah daripada E1. E2 jauh lebih rendah daripada E1, sehingga
+hasil ini menunjukkan manfaat transfer learning pada dataset ini.
+
+Hasil test
+----------
+Model yang diuji : E1_pretrained
+Jumlah gambar    : 63
+Jumlah objek     : 94
+mAP50            : 0.5124
+mAP50-95         : 0.2491
+Precision        : 0.4909
+Recall           : 0.6053
+
+Test dilakukan satu kali setelah model dipilih berdasarkan validation.
+Nilai test tidak digunakan untuk memilih model.
+
+Artefak
+-------
+runs\detect\hasil_praktik\E1_pretrained\results.png
+runs\detect\hasil_praktik\E1_pretrained\results.csv
+runs\detect\hasil_praktik\E1_pretrained\weights\best.pt
+runs\detect\hasil_praktik\E2_scratch\results.png
+runs\detect\hasil_praktik\E2_scratch\results.csv
+runs\detect\hasil_praktik\E2_scratch\weights\best.pt
+runs\detect\hasil_praktik\E3_tuning\results.png
+runs\detect\hasil_praktik\E3_tuning\results.csv
+runs\detect\hasil_praktik\E3_tuning\weights\best.pt
+runs\detect\val-4\
+
+Script
+------
+01_persiapkan_dataset.py
+02_cek_label.py
+03_cek_data_yaml.py
+04_reset_pembagian.py
+04_train_e1.py
+05_train_e2.py
+06_train_e3.py
+07_bandingkan_validasi.py
+08_uji_test.py
